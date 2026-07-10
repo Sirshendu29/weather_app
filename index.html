@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SkyPulse — A beautiful, real-time weather app with hourly forecasts, UV index, sunrise/sunset, and more.">
+    <title>SkyPulse — Live Weather</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Animated background particles -->
+<div id="bg-overlay"></div>
+<div id="animation"></div>
+
+<!-- Toast notification -->
+<div id="toast" class="toast"></div>
+
+<div class="container">
+
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <span class="logo-icon">🌤</span>
+            <span class="logo-text">SkyPulse</span>
+        </div>
+        <div class="header-actions">
+            <button id="unitToggle" class="unit-btn" title="Toggle °C / °F">°C</button>
+            <button id="darkModeToggle" class="icon-btn" title="Toggle dark mode">🌙</button>
+        </div>
+    </header>
+
+    <!-- Search -->
+    <div class="search-box glass">
+        <div class="search-inner">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="cityInput" placeholder="Search for a city..." autocomplete="off">
+        </div>
+        <button id="searchBtn" onclick="searchCity()">Search</button>
+    </div>
+
+    <!-- Current Weather Card -->
+    <div class="weather-card glass" id="weatherCard">
+        <div class="location-row">
+            <div class="location-pill">
+                <span class="pin-icon">📍</span>
+                <span id="location">Detecting location...</span>
+                <span id="countryCode"></span>
+            </div>
+            <span id="localTime" class="local-time">--:--</span>
+        </div>
+
+        <div class="weather-main">
+            <div class="weather-icon-wrap">
+                <div id="weatherIcon" class="weather-icon-large">🌤</div>
+            </div>
+            <div class="temp-block">
+                <h1 id="temp">--°C</h1>
+                <p id="condition" class="condition-text">Loading...</p>
+                <p id="tempRange" class="temp-range">H: --° / L: --°</p>
+            </div>
+        </div>
+
+        <!-- Stats grid -->
+        <div class="stats-grid">
+            <div class="stat-card" id="stat-humidity">
+                <div class="stat-icon">💧</div>
+                <div class="stat-label">Humidity</div>
+                <div class="stat-value" id="humidity">--%</div>
+            </div>
+            <div class="stat-card" id="stat-wind">
+                <div class="stat-icon">🌬️</div>
+                <div class="stat-label">Wind</div>
+                <div class="stat-value" id="wind">-- km/h</div>
+                <div class="stat-sub" id="windDir">--</div>
+            </div>
+            <div class="stat-card" id="stat-feels">
+                <div class="stat-icon">🌡️</div>
+                <div class="stat-label">Feels Like</div>
+                <div class="stat-value" id="feels">--°C</div>
+            </div>
+            <div class="stat-card" id="stat-uv">
+                <div class="stat-icon">☀️</div>
+                <div class="stat-label">UV Index</div>
+                <div class="stat-value" id="uvIndex">--</div>
+                <div class="stat-sub" id="uvLabel">--</div>
+            </div>
+            <div class="stat-card" id="stat-visibility">
+                <div class="stat-icon">👁️</div>
+                <div class="stat-label">Visibility</div>
+                <div class="stat-value" id="visibility">-- km</div>
+            </div>
+            <div class="stat-card" id="stat-pressure">
+                <div class="stat-icon">🌊</div>
+                <div class="stat-label">Pressure</div>
+                <div class="stat-value" id="pressure">-- hPa</div>
+            </div>
+        </div>
+
+        <!-- Sunrise / Sunset -->
+        <div class="sun-row">
+            <div class="sun-item">
+                <span class="sun-icon">🌅</span>
+                <div>
+                    <div class="sun-label">Sunrise</div>
+                    <div class="sun-time" id="sunrise">--:--</div>
+                </div>
+            </div>
+            <div class="sun-progress-wrap">
+                <div class="sun-progress-bar">
+                    <div class="sun-progress-fill" id="sunProgress"></div>
+                    <div class="sun-dot" id="sunDot">☀️</div>
+                </div>
+            </div>
+            <div class="sun-item right">
+                <div>
+                    <div class="sun-label">Sunset</div>
+                    <div class="sun-time" id="sunset">--:--</div>
+                </div>
+                <span class="sun-icon">🌇</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hourly Chart -->
+    <div class="glass chart-box">
+        <div class="section-header">
+            <h3>📊 Hourly Temperature</h3>
+        </div>
+        <canvas id="hourlyChart"></canvas>
+    </div>
+
+    <!-- 7-Day Forecast -->
+    <div class="section-header forecast-header">
+        <h3>📅 7-Day Forecast</h3>
+    </div>
+    <div class="forecast" id="forecast"></div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
